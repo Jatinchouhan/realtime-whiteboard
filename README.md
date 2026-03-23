@@ -1,34 +1,37 @@
 # Real-Time Collaborative Whiteboard
 
-A production-ready full-stack MERN application for a real-time collaborative workspace, inspired by Figma and Miro. Features real-time sockets synchronized over Redis, batch persistence to MongoDB, and a Redux Toolkit + React-Konva frontend.
+A simple full-stack whiteboard app where multiple users can draw together in real-time.  
+Think of it like a lightweight mix of Figma and Miro — built using the MERN stack.
 
-## 🏗️ Architecture
+---
 
-```mermaid
-graph TD;
-    Client1[Frontend React + Konva] <-->|WebSocket + JWT| SocketIO;
-    Client2[Frontend React + Konva] <-->|WebSocket + JWT| SocketIO;
-    SocketIO <--> Server1[Backend Node.js];
-    SocketIO <--> Server2[Backend Node.js];
-    Server1 <-->|Redis Adapter| RedisPubSub[(Redis Pub/Sub)];
-    Server2 <-->|Redis Adapter| RedisPubSub;
-    Server1 <-->|Batch Writes| MongoDB[(MongoDB)];
-    Server2 <-->|Batch Writes| MongoDB;
-```
+## What it does
 
-## ✨ Core Features
-- JWT-based Auth
-- Private Live Rooms
-- Collaborative Canvas Tooling (Pencil, Eraser, Rectangle, Circle)
-- Real-Time Synchronization via `Socket.IO`
-- LWW-style DB batch flushing
-- Isolated User Undo/Redo Stacks
-- Export to PNG
+- Login/signup with JWT authentication  
+- Create or join private rooms  
+- Draw together in real-time  
+- Basic tools: pencil, eraser, rectangle, circle  
+- Undo/redo (each user has their own history)  
+- Export canvas as an image  
 
-## 🚀 Setup & Execution
+---
 
-### 1. Infrastructure (MongoDB & Redis)
-Ensure Docker is installed and running, then start the containerized dependencies:
+## Tech Stack
+
+- **Frontend:** React + Redux Toolkit + React Konva  
+- **Backend:** Node.js + Express  
+- **Real-time:** Socket.IO  
+- **Database:** MongoDB  
+- **Caching / Sync:** Redis  
+
+---
+
+## How to run the project
+
+### 1. Start MongoDB & Redis
+
+Make sure Docker is running, then:
+
 ```bash
 docker-compose up -d
 ```
